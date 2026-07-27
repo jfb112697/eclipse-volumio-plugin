@@ -1,0 +1,48 @@
+{
+  "page": {
+    "label": "Eclipse Broker Settings"
+  },
+  "sections": [
+    {
+      "id": "addon_section",
+      "element": "section",
+      "label": "Eclipse Addon",
+      "icon": "fa-plug",
+      "description": "Point this plugin at an Eclipse Music addon. The addon's manifest is fetched and the addon appears as a Volumio music source. See https://eclipsemusic.app/docs for the addon API.",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/eclipse_broker",
+        "method": "saveAddonSettings"
+      },
+      "saveButton": {
+        "label": "Save",
+        "data": ["addon_url", "stream_quality"]
+      },
+      "content": [
+        {
+          "id": "addon_url",
+          "element": "input",
+          "type": "text",
+          "label": "Addon URL",
+          "placeholder": "https://api.eclipsemusic.app/addon/<addon-id>/music",
+          "doc": "The addon's base URL or its full /manifest.json URL — both work. Clear the field to disable the source.",
+          "value": ""
+        },
+        {
+          "id": "stream_quality",
+          "element": "select",
+          "label": "Stream quality",
+          "doc": "Requested when resolving stream URLs. Addons that don't support quality selection ignore this.",
+          "value": { "value": "LOSSLESS", "label": "Lossless" },
+          "options": [
+            { "value": "", "label": "Addon default" },
+            { "value": "LOW", "label": "Low" },
+            { "value": "HIGH", "label": "High (lossy)" },
+            { "value": "LOSSLESS", "label": "Lossless" },
+            { "value": "HI_RES_LOSSLESS", "label": "Hi-Res Lossless" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "eclipse_broker",
+  "version": "1.0.0",
+  "description": "Use Eclipse Music addons as a Volumio music source",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "keywords": [
+    "volumio",
+    "plugin",
+    "music_service",
+    "eclipse"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "kew": "^0.7.0",
+    "v-conf": "^1.4.2"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "volumio_info": {
+    "prettyName": "Eclipse Broker",
+    "icon": "fa-plug",
+    "plugin_type": "music_service",
+    "bootPriority": 1
+  }
+}

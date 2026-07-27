@@ -1,0 +1,5 @@
+{
+  "addon_url": { "type": "string", "value": "" },
+  "stream_quality": { "type": "string", "value": "LOSSLESS" },
+  "source_name": { "type": "string", "value": "" }
+}
